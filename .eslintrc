@@ -8,6 +8,10 @@
   "rules": {
     "linebreak-style": "off",
     "object-curly-spacing": "off",
+    "semi": "off",
+    "max-len": "off",
+    "no-debugger": "off",
+    "indent": "off", // отступы
     "require-jsdoc": "off"
   },
   "extends": [
