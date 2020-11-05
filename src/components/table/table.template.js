@@ -7,22 +7,29 @@ function toChar(_, index) {
   return String.fromCharCode(CHARCODES.A + index)
 }
 
-function toCell(value) {
+function toCell(value, colIndex) {
   return `
-    <div class="cell" contenteditable="">${value}</div>
+    <div class="cell" contenteditable="" data-col="${colIndex}">${value}</div>
   `
 }
 
-function toCol(value) {
+function toCol(value, colIndex) {
   return `
-    <div class="column"> ${value} </div>
+    <div class="column"  data-type="resizable" data-col="${colIndex}"> 
+      ${value} 
+      <div class="resize" data-resize="col"></div>
+    </div>
   `
 }
 
 function createRow(content = '', value = '') {
+  const resizeHTML = value ? `<div class="resize" data-resize="row"></div>` : ''
   return `
-    <div class="row">
-      <div class="row-info">${value}</div>
+    <div class="row" data-type="resizable" data-row="${value}">
+      <div class="row-info">
+        ${value}
+        ${resizeHTML}
+      </div>
       <div class="row-data">${content}</div>
     </div>
   `
